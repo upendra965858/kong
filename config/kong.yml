@@ -1,0 +1,125 @@
+_format_version: "2.1"
+
+services:
+- name: echo-server
+  url: http://172.26.76.223:6969
+  routes:
+  - name: echo
+    paths:
+    - /echo
+    strip_path: true
+
+consumers:
+  - username: user
+
+basicauth_credentials:
+  - consumer: user
+    username: root1
+    password: root1
+
+keyauth_credentials:
+  - consumer: user
+    key: abc
+
+acls:
+  - consumer: user
+    group: group1
+
+plugins:
+  - name: prometheus
+    config:
+      status_code_metrics: true
+
+  - name: file-log
+    config:
+      path: /file.log
+      reopen: false
+
+  - name: request-size-limiting
+    config:
+      allowed_payload_size: 1
+      size_unit: kilobytes
+      require_content_length: false
+
+  - name: request-termination
+    config:
+      status_code: 403
+      message: So long and thanks for all the fish!
+      trigger: "q"
+    enabled: false
+
+  - name: acl
+    config:
+      allow:
+        - group1
+      hide_groups_header: true
+
+#  - name: key-auth
+ #   config:
+#      key_names:
+#        - apikey
+#      key_in_body: false
+#      key_in_header: true
+#      key_in_query: true
+#      hide_credentials: false
+#      run_on_preflight: true
+
+  - name: cors
+    config:
+      origins:
+      - "*"
+      methods:
+      - GET
+      - POST
+      headers:
+      - Accept
+      - Accept-Version
+      - Content-Length
+      - Content-MDS
+      - Content-Type
+      - Date
+      - X-Auth-Token
+      exposed_headers:
+      - X-Auth-Token
+      credentials: true
+      max_age: 3600
+      preflight_continue: false
+  - name: rate-limiting
+    config:
+#      second: 5
+      hour: 1000000
+      policy: local
+      fault_tolerant: true
+      hide_client_headers: false
+      redis_ssl: false
+      redis_ssl_verify: false
+  - name: ip-restriction
+    config:
+      allow:
+        - 54.13.21.1
+        - 143.1.0.0/24
+        - 172.19.0.1
+#    deny :
+ #       - 172.19.0.1
+  - name: bot-detection
+    config:
+      allow:
+        - "(C|c)hrome"
+      deny:
+        - "curl"
+  - name: proxy-cache
+    config:
+      response_code:
+        - 200
+      request_method:
+        - GET
+        - HEAD
+      content_type:
+        - text/plain
+        - application/json
+  #      - text/html; charset=utf-8
+      cache_ttl: 300
+      strategy: memory
+  - name: basic-auth
+    config:
+      hide_credentials: true
