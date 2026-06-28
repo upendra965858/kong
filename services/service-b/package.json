@@ -1,0 +1,12 @@
+{
+  "name": "dummy-service-b",
+  "version": "1.0.0",
+  "description": "Dummy microservice B for Kong practice",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
