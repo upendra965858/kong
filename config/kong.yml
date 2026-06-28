@@ -1,12 +1,20 @@
 _format_version: "2.1"
 
 services:
-- name: echo-server
-  url: http://172.26.76.223:6969
+- name: service-a
+  url: http://service-a:3001
   routes:
-  - name: echo
+  - name: service-a
     paths:
-    - /echo
+    - /service-a
+    strip_path: true
+
+- name: service-b
+  url: http://service-b:3002
+  routes:
+  - name: service-b
+    paths:
+    - /service-b
     strip_path: true
 
 consumers:
