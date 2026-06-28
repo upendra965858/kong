@@ -2,7 +2,8 @@ services:
   kong:
     image: kong:latest
     depends_on:
-      - service-a
+      - service-a-1
+      - service-a-2
       - service-b
     volumes:
       - "./config:/usr/local/kong/declarative"
@@ -23,15 +24,25 @@ services:
       - "8443:8443"
       - "127.0.0.1:8444:8444"
 
-  service-a:
+  service-a-1:
     build:
       context: ./services/service-a
     environment:
       - PORT=3001
+      - INSTANCE_NAME=service-a-1
     expose:
       - "3001"
     ports:
       - "3001:3001"
+
+  service-a-2:
+    build:
+      context: ./services/service-a
+    environment:
+      - PORT=3001
+      - INSTANCE_NAME=service-a-2
+    expose:
+      - "3001"
 
   service-b:
     build:

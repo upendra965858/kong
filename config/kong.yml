@@ -2,7 +2,7 @@ _format_version: "2.1"
 
 services:
 - name: service-a
-  url: http://service-a:3001
+  url: http://service-a-upstream
   routes:
   - name: service-a
     paths:
@@ -16,6 +16,15 @@ services:
     paths:
     - /service-b
     strip_path: true
+
+upstreams:
+- name: service-a-upstream
+  algorithm: round-robin
+  targets:
+  - target: service-a-1:3001
+    weight: 100
+  - target: service-a-2:3001
+    weight: 100
 
 consumers:
   - username: user
