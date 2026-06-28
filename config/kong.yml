@@ -116,14 +116,15 @@ plugins:
         - 54.13.21.1
         - 143.1.0.0/24
         - 172.19.0.1
+        - 172.18.0.1
 #    deny :
  #       - 172.19.0.1
   - name: bot-detection
     config:
       allow:
         - "(C|c)hrome"
-      deny:
-        - "curl"
+      # deny:
+      #   - "curl"
   - name: proxy-cache
     config:
       response_code:
